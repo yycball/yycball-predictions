@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "yycball-predictions",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-12",
+  "assets": {"directory": "./public", "binding": "ASSETS"},
+  "vars": {"SEASON_ID": "62547", "SEASON_NAME": "Basketball - Regular Season 2026-2027"}
+}

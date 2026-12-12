@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>YYC Basketball Team Explorer</title><link rel="stylesheet" href="/style.css" defer></head><body>
+<header><h1>YYC Basketball Team Explorer</h1><p id="season">Schedules, scores, predictions and standings</p></header><main>
+<section class="card controls"><div><label for="division">Division</label><select id="division"><option value="">Loading divisions...</option></select></div><div><label for="team">Team</label><select id="team" disabled><option value="">Choose a division first</option></select></div><button id="refresh" type="button" disabled>Refresh TeamLinkt</button></section>
+<p id="status" role="status" aria-live="polite">Loading...</p>
+<details class="card"><summary>Customize prediction factors</summary><p class="hint">Your changes apply only to this browser. They don't affect other visitors or the Google Sheet.</p><div class="settings">
+<div><label for="homeAdv">Home court advantage (pts)</label><input id="homeAdv" type="number" min="-30" max="30" step="0.5" value="3"></div>
+<div><label for="prior">Prior games strength</label><input id="prior" type="number" min="0" max="100" step="0.5" value="4"></div>
+<div><label for="sigma">Game uncertainty (pts)</label><input id="sigma" type="number" min="0.1" max="100" step="0.5" value="18"></div>
+<div><label for="baseline">Baseline points per team</label><input id="baseline" type="number" min="0" max="200" step="1" value="75"></div>
+<div><label for="sosWeight">Opponent-strength adjustment</label><input id="sosWeight" type="number" min="-5" max="5" step="0.1" value="1"></div></div><button id="reset" type="button">Reset defaults</button><span id="factorStatus" aria-live="polite"></span></details>
+<div id="results" hidden><div class="metrics"><div>Games played<strong id="gp">—</strong></div><div>Record<strong id="record">—</strong></div><div>Team rating<strong id="rating">—</strong></div></div>
+<section class="card"><nav><button id="gamesTab" type="button" class="active">Team games</button><button id="standingsTab" type="button">Division standings</button></nav><section id="gamesPanel"><h2 id="teamTitle">Team games</h2><div class="scroll" id="gamesOutput"></div></section><section id="standingsPanel" hidden><h2>Division standings</h2><div class="scroll" id="standingsOutput"></div></section></section>
+<p class="hint">Predictions are model estimates, not calibrated probabilities. Standings are a simplified W-L and capped-margin ranking, not the complete league tiebreaker. This initial version excludes manually entered tournament games.</p></div>
+</main><script src="/app.js" defer></script></body></html>
